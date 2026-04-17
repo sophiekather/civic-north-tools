@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic Call Framework | Civic North Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f1f8;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    background: #3b1259;
+    border-radius: 14px;
+    padding: 36px 36px 30px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -28px; right: -28px;
+    width: 160px; height: 160px;
+    background: rgba(130,77,186,0.18);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 100px;
+    width: 90px; height: 90px;
+    background: rgba(135,169,62,0.12);
+    border-radius: 50%;
+  }
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #998fde;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .header p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #c9b8f0;
+    line-height: 1.65;
+    max-width: 500px;
+    position: relative;
+  }
+
+  /* PROSPECT BAR */
+  .prospect-bar {
+    background: #fff;
+    border: 0.5px solid #ddd0ec;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .prospect-bar label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #824dba;
+    white-space: nowrap;
+  }
+  .prospect-bar input {
+    flex: 1;
+    min-width: 180px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    border: 0.5px solid #ddd0ec;
+    border-radius: 6px;
+    background: #faf8fd;
+    color: #1a1a1a;
+    outline: none;
+  }
+  .prospect-bar input:focus { border-color: #824dba; }
+
+  /* LEGEND */
+  .med-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .med-chip {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: #fff;
+    color: #3b1259;
+    border: 0.5px solid #c9b8f0;
+    letter-spacing: 0.04em;
+  }
+
+  /* TABS */
+  .dcf-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .dcf-tab {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #824dba;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #824dba;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.18s;
+  }
+  .dcf-tab.active { background: #3b1259; border-color: #3b1259; color: #fff; }
+  .dcf-tab:hover:not(.active) { background: #ede8f5; }
+
+  /* TRACKS */
+  .dcf-track { display: none; }
+  .dcf-track.visible { display: block; }
+
+  /* SECTIONS */
+  .dcf-section { margin-bottom: 6px; }
+  .dcf-section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 0 2px; }
+  .med-label {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #3b1259;
+    color: #c9b8f0;
+    white-space: nowrap;
+  }
+  .dcf-section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #824dba;
+  }
+
+  /* CARDS */
+  .dcf-card {
+    background: #fff;
+    border: 0.5px solid #ddd0ec;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 6px;
+  }
+  .dcf-q { font-size: 13px; font-weight: 600; color: #1a1a1a; line-height: 1.35; margin-bottom: 4px; }
+  .dcf-hint { font-size: 11px; font-weight: 300; color: #666; line-height: 1.55; margin-bottom: 10px; }
+
+  /* PILLS */
+  .dcf-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 6px;
+    border: 0.5px solid #ddd0ec;
+    background: #ede8f5;
+    color: #5c2680;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .pill:hover { border-color: #824dba; background: #e0d6f0; }
+  .pill.sel { background: #5c2680; color: #fff; border-color: #3b1259; }
+  .pill.flag { background: #fef2cd; color: #7a5c00; border-color: #f0d07a; }
+  .pill.flag.sel { background: #c87800; color: #fff; border-color: #a06000; }
+  .pill.green { background: #eaf3de; color: #3b6d11; border-color: #c0dd97; }
+  .pill.green.sel { background: #639922; color: #fff; border-color: #3b6d11; }
+
+  /* NOTES */
+  .dcf-notes { margin-top: 10px; }
+  .dcf-notes textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    border: 0.5px solid #ddd0ec;
+    border-radius: 6px;
+    background: #faf8fd;
+    color: #1a1a1a;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    transition: border-color 0.15s;
+  }
+  .dcf-notes textarea:focus { border-color: #824dba; }
+
+  /* DIVIDER */
+  .dcf-divider { border: none; border-top: 1px solid #ede8f5; margin: 16px 0 14px; }
+
+  /* SUMMARY PANEL */
+  .dcf-summary {
+    background: #3b1259;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .dcf-summary-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #998fde;
+    margin-bottom: 12px;
+  }
+  .dcf-summary-body {
+    font-size: 13px;
+    font-weight: 300;
+    color: #c9b8f0;
+    line-height: 1.75;
+    min-height: 44px;
+  }
+  .dcf-summary-body strong { font-weight: 600; color: #fff; }
+
+  /* ACTION BUTTONS */
+  .summary-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    padding: 11px 22px;
+    background: #87a93e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #6a8830; }
+  .btn-claude {
+    padding: 11px 22px;
+    background: #5c2680;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-claude:hover { background: #3b1259; }
+  .btn-claude .icon {
+    width: 14px;
+    height: 14px;
+    background: #998fde;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #3b1259;
+    flex-shrink: 0;
+  }
+  .btn-reset {
+    padding: 11px 22px;
+    background: transparent;
+    color: #998fde;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid #5c2680;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-reset:hover { background: rgba(92,38,128,0.2); color: #c9b8f0; }
+  .copy-confirm {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 0;
+    display: none;
+  }
+  .copy-confirm.green { color: #87a93e; }
+  .copy-confirm.purple { color: #998fde; }
+
+  /* WORKFLOW CARD */
+  .workflow-card {
+    background: #fff;
+    border: 0.5px solid #ddd0ec;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 14px;
+  }
+  .workflow-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #824dba;
+    margin-bottom: 12px;
+  }
+  .workflow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .workflow-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #3b1259;
+    color: #c9b8f0;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: #444;
+    line-height: 1.55;
+  }
+  .step-text strong { font-weight: 600; color: #1a1a1a; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 300;
+    color: #999;
+    margin-top: 32px;
+  }
+  .footer strong { font-weight: 600; color: #5c2680; }
+
+  @media (max-width: 520px) {
+    .header { padding: 26px 20px 22px; }
+    .header h1 { font-size: 21px; }
+    .dcf-tabs { flex-direction: column; }
+    .prospect-bar { flex-direction: column; align-items: flex-start; }
+    .prospect-bar input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Civic North Consulting · Internal Sales Tool</div>
+    <h1>Diagnostic Call Framework</h1>
+    <p>MEDDPICC-structured discovery for nonprofit and private/commercial prospects. Click pills in real time, add notes, then copy to Claude to synthesize the deal.</p>
+  </div>
+
+  <!-- PROSPECT BAR -->
+  <div class="prospect-bar">
+    <label>Prospect</label>
+    <input type="text" id="prospect-name" placeholder="Name and organization..." autocomplete="off">
+  </div>
+
+  <!-- LEGEND -->
+  <div class="med-legend">
+    <span class="med-chip">M — Metrics</span>
+    <span class="med-chip">E — Economic buyer</span>
+    <span class="med-chip">D — Decision criteria</span>
+    <span class="med-chip">D — Decision process</span>
+    <span class="med-chip">P — Paper process</span>
+    <span class="med-chip">I — Identify pain</span>
+    <span class="med-chip">C — Champion</span>
+    <span class="med-chip">C — Competition</span>
+  </div>
+
+  <!-- TABS -->
+  <div class="dcf-tabs">
+    <button class="dcf-tab active" onclick="switchTrack('np')">Nonprofit</button>
+    <button class="dcf-tab" onclick="switchTrack('priv')">Private / Commercial</button>
+  </div>
+
+  <!-- ══════════════════════════════════
+       NONPROFIT TRACK
+  ══════════════════════════════════ -->
+  <div class="dcf-track visible" id="track-np">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">I — Pain</span><span class="dcf-section-label">How they currently pursue opportunities</span></div>
+
+      <div class="dcf-card" data-med="I" data-q="How do they find and evaluate grant opportunities?">
+        <div class="dcf-q">Walk me through how you typically find and evaluate grant opportunities.</div>
+        <div class="dcf-hint">Are they proactive or reactive? Scanning databases vs. waiting for email alerts tells you how strategic they already are.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Active scanning — databases and alerts</span>
+          <span class="pill" onclick="togglePill(this)">Word of mouth / peer networks</span>
+          <span class="pill flag" onclick="togglePill(this)">Reactive — funders reach out to us</span>
+          <span class="pill flag" onclick="togglePill(this)">No formal process</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Who owns the grant function and how stretched are they?">
+        <div class="dcf-q">Who owns the grant function today — and how much of their time does it take?</div>
+        <div class="dcf-hint">One overwhelmed development director wearing five hats is a common pain point. Capacity constraint = your opening.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Dedicated development staff</span>
+          <span class="pill" onclick="togglePill(this)">ED handles it alongside everything else</span>
+          <span class="pill flag" onclick="togglePill(this)">Whoever has bandwidth</span>
+          <span class="pill flag" onclick="togglePill(this)">No one owns it consistently</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Have they applied before? What happened?">
+        <div class="dcf-q">Have you applied for this type of grant before? What happened?</div>
+        <div class="dcf-hint">Prior losses reveal real gaps — weak narrative, missing data, compliance errors. Prior wins reveal what to protect.</div>
+        <div class="dcf-pills">
+          <span class="pill" onclick="togglePill(this)">First time applying</span>
+          <span class="pill flag" onclick="togglePill(this)">Applied before — didn't win</span>
+          <span class="pill green" onclick="togglePill(this)">Won before — renewing</span>
+          <span class="pill" onclick="togglePill(this)">Different funder, similar work</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Do they have data to support the need?">
+        <div class="dcf-q">Do you have data to back the need — outcomes, community demographics, prior program results?</div>
+        <div class="dcf-hint">A compelling narrative without data rarely wins. Gaps here signal a discovery and framing problem, not just a writing problem.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Strong data and documented outcomes</span>
+          <span class="pill" onclick="togglePill(this)">Some data, limited outcome tracking</span>
+          <span class="pill flag" onclick="togglePill(this)">Mostly narrative, minimal data</span>
+          <span class="pill flag" onclick="togglePill(this)">Little to nothing documented</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What does their proposal process look like today?">
+        <div class="dcf-q">What does your current proposal process look like from opportunity to submission?</div>
+        <div class="dcf-hint">Timeline discipline, reviewer loops, compliance check — or just a Word doc and a deadline. Tells you how much infrastructure they have.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Defined process with review stages</span>
+          <span class="pill" onclick="togglePill(this)">Informal but consistent</span>
+          <span class="pill flag" onclick="togglePill(this)">Ad hoc — deadline drives everything</span>
+          <span class="pill flag" onclick="togglePill(this)">No process — first time doing this</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What's driving them to seek outside support now?">
+        <div class="dcf-q">What's driving you to seek outside support right now?</div>
+        <div class="dcf-hint">Reactive (deadline in three weeks) or proactive (building capability)? Urgency and intent shape the engagement you propose.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">Deadline in under 30 days</span>
+          <span class="pill" onclick="togglePill(this)">Team capacity — stretched too thin</span>
+          <span class="pill" onclick="togglePill(this)">Lost a grant, need a reset</span>
+          <span class="pill green" onclick="togglePill(this)">Growing and want to build process</span>
+          <span class="pill" onclick="togglePill(this)">Board or leadership pressure</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What happens if they don't secure this funding?">
+        <div class="dcf-q">What happens if you don't secure this funding?</div>
+        <div class="dcf-hint">Quantifies the stakes. High consequence = real urgency. Low consequence = they may not be a buyer yet.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">Program gets cut or delayed</span>
+          <span class="pill flag" onclick="togglePill(this)">Staff reductions likely</span>
+          <span class="pill" onclick="togglePill(this)">Growth stalls but org is stable</span>
+          <span class="pill green" onclick="togglePill(this)">Nice to have — org is funded</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">M — Metrics</span><span class="dcf-section-label">How they measure success</span></div>
+      <div class="dcf-card" data-med="M" data-q="How do they measure grant pursuit success?">
+        <div class="dcf-q">How are you measuring grant pursuit success today?</div>
+        <div class="dcf-hint">Win rate, dollars secured, number of submissions. No metrics = no baseline to sell against.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Tracks win rate and dollars won</span>
+          <span class="pill" onclick="togglePill(this)">Tracks number of submissions</span>
+          <span class="pill flag" onclick="togglePill(this)">No formal tracking</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="M" data-q="What does success look like in 6 months?">
+        <div class="dcf-q">What would a successful engagement look like in 6 months?</div>
+        <div class="dcf-hint">Surfaces their definition of ROI so you can frame the proposal around their outcome, not your service list.</div>
+        <div class="dcf-pills">
+          <span class="pill" onclick="togglePill(this)">Win this specific grant</span>
+          <span class="pill" onclick="togglePill(this)">Submit more applications</span>
+          <span class="pill green" onclick="togglePill(this)">Build a repeatable grant process</span>
+          <span class="pill" onclick="togglePill(this)">Diversify funding sources</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">E — Economic buyer</span><span class="dcf-section-label">Who controls the decision and budget</span></div>
+      <div class="dcf-card" data-med="E" data-q="Who am I speaking with and what is their role?">
+        <div class="dcf-q">Who am I speaking with today, and what's your role in this decision?</div>
+        <div class="dcf-hint">Are you talking to the decision maker or a gatekeeper? Never leave a call without knowing this.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">ED / CEO — final authority</span>
+          <span class="pill" onclick="togglePill(this)">Development director — recommends</span>
+          <span class="pill flag" onclick="togglePill(this)">Program staff — researching options</span>
+          <span class="pill flag" onclick="togglePill(this)">Board involved in approval</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="E" data-q="Is there budget set aside for grant writing support?">
+        <div class="dcf-q">Is there budget set aside for grant writing support?</div>
+        <div class="dcf-hint">Qualified budget = real buyer. No budget = education sell or wrong conversation. Don't waste cycles.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Yes — amount approved</span>
+          <span class="pill" onclick="togglePill(this)">Informal budget — flexible</span>
+          <span class="pill flag" onclick="togglePill(this)">No budget yet — needs approval</span>
+          <span class="pill flag" onclick="togglePill(this)">Hoping the grant pays for it</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">D — Decision criteria</span><span class="dcf-section-label">What they're evaluating on</span></div>
+      <div class="dcf-card" data-med="D1" data-q="What matters most in choosing a partner?">
+        <div class="dcf-q">What matters most to you in choosing who to work with?</div>
+        <div class="dcf-hint">Let them rank it. Mission alignment, sector expertise, price, speed, references. Know their weights before you pitch.</div>
+        <div class="dcf-pills">
+          <span class="pill" onclick="togglePill(this)">Nonprofit sector experience</span>
+          <span class="pill" onclick="togglePill(this)">Speed to ramp up</span>
+          <span class="pill" onclick="togglePill(this)">Price / value</span>
+          <span class="pill" onclick="togglePill(this)">References or past wins</span>
+          <span class="pill" onclick="togglePill(this)">Mission alignment</span>
+          <span class="pill" onclick="togglePill(this)">Compliance depth</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">D — Decision process</span><span class="dcf-section-label">How they'll decide</span></div>
+      <div class="dcf-card" data-med="D2" data-q="How does this decision typically get made?">
+        <div class="dcf-q">How does your organization typically make a decision like this?</div>
+        <div class="dcf-hint">Single approver or committee? Board sign-off needed? Maps the real path from yes-in-room to contract signed.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">ED decides — no committee</span>
+          <span class="pill" onclick="togglePill(this)">ED + dev director jointly</span>
+          <span class="pill flag" onclick="togglePill(this)">Needs board approval</span>
+          <span class="pill flag" onclick="togglePill(this)">Multiple stakeholders — unclear</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="D2" data-q="When do they need someone in place?">
+        <div class="dcf-q">When do you need someone in place to start?</div>
+        <div class="dcf-hint">If they need someone next week and approval takes a month, surface that gap now.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">Immediately — this week</span>
+          <span class="pill" onclick="togglePill(this)">Within 2–4 weeks</span>
+          <span class="pill green" onclick="togglePill(this)">30–60 days — no rush</span>
+          <span class="pill" onclick="togglePill(this)">Planning for next grant cycle</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">P — Paper process</span><span class="dcf-section-label">Contracting</span></div>
+      <div class="dcf-card" data-med="P" data-q="Vendor contract — theirs or Civic North's?">
+        <div class="dcf-q">Do you have a standard vendor agreement, or would you use Civic North's?</div>
+        <div class="dcf-hint">Org-issued contracts add legal review time. Knowing this early prevents a stall after the verbal yes.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">We issue our own vendor contract</span>
+          <span class="pill green" onclick="togglePill(this)">Happy to use yours</span>
+          <span class="pill" onclick="togglePill(this)">Unsure — need to check</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">C — Champion</span><span class="dcf-section-label">Who sells this internally</span></div>
+      <div class="dcf-card" data-med="C1" data-q="Who else needs to be on board?">
+        <div class="dcf-q">Who else needs to be on board for this to move forward?</div>
+        <div class="dcf-hint">Do you have an advocate or a lone scout? No internal champion = high risk of stall after the call.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Just me — I can move it</span>
+          <span class="pill" onclick="togglePill(this)">ED needs to be briefed</span>
+          <span class="pill flag" onclick="togglePill(this)">Board vote required</span>
+          <span class="pill flag" onclick="togglePill(this)">Not sure who else is involved</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">C — Competition</span><span class="dcf-section-label">What else they're considering</span></div>
+      <div class="dcf-card" data-med="C2" data-q="Are they speaking with other consultants or firms?">
+        <div class="dcf-q">Are you speaking with other consultants or firms?</div>
+        <div class="dcf-hint">Helps you calibrate how hard to compete and where to differentiate. Never assume you're the only option.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">No — you're our first call</span>
+          <span class="pill" onclick="togglePill(this)">Talking to one other</span>
+          <span class="pill flag" onclick="togglePill(this)">Running a formal comparison</span>
+          <span class="pill" onclick="togglePill(this)">Considering hiring in-house</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">I — Pain</span><span class="dcf-section-label">Brand kit and collateral</span></div>
+      <div class="dcf-card" data-med="I" data-q="How developed is their brand kit?">
+        <div class="dcf-q">How developed is your brand kit?</div>
+        <div class="dcf-hint">Funder-facing materials live or die on visual credibility. A weak or absent brand kit is a real service gap — and a natural add-on.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Full kit — logo, fonts, colors, templates</span>
+          <span class="pill" onclick="togglePill(this)">Logo only</span>
+          <span class="pill flag" onclick="togglePill(this)">Informal / inconsistent</span>
+          <span class="pill flag" onclick="togglePill(this)">Nothing formal in place</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="I" data-q="Do they have a current one-pager?">
+        <div class="dcf-q">Do you have a current one-pager or funder-facing organizational overview?</div>
+        <div class="dcf-hint">Table stakes for funder outreach. If they don't have one, that's a clear deliverable to propose — don't skip past it.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Yes — current and on-brand</span>
+          <span class="pill flag" onclick="togglePill(this)">Outdated — needs a refresh</span>
+          <span class="pill flag" onclick="togglePill(this)">No — never had one</span>
+          <span class="pill" onclick="togglePill(this)">Have something informal</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+  </div><!-- /nonprofit -->
+
+
+  <!-- ══════════════════════════════════
+       PRIVATE / COMMERCIAL TRACK
+  ══════════════════════════════════ -->
+  <div class="dcf-track" id="track-priv">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">I — Pain</span><span class="dcf-section-label">How they currently pursue opportunities</span></div>
+
+      <div class="dcf-card" data-med="I" data-q="How do they find and evaluate public sector opportunities?">
+        <div class="dcf-q">How do you find and evaluate public sector opportunities today?</div>
+        <div class="dcf-hint">Active pipeline management vs. waiting for an RFP to land in someone's inbox. The gap between these is where Civic North earns its fee.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Active — monitoring portals and channels</span>
+          <span class="pill" onclick="togglePill(this)">Relationships bring opportunities to us</span>
+          <span class="pill flag" onclick="togglePill(this)">Reactive — RFPs come in and we decide</span>
+          <span class="pill flag" onclick="togglePill(this)">No formal approach yet</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Who owns BD and proposals and how stretched are they?">
+        <div class="dcf-q">Who owns the BD and proposal function today — and how stretched are they?</div>
+        <div class="dcf-hint">A sales team writing proposals in their spare time is a classic pain point. Capacity and skill gaps here are your opening.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Dedicated BD / capture team</span>
+          <span class="pill" onclick="togglePill(this)">Sales lead pulls in SMEs ad hoc</span>
+          <span class="pill flag" onclick="togglePill(this)">Whoever has time writes it</span>
+          <span class="pill flag" onclick="togglePill(this)">No one — first time pursuing this</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Have they bid on government contracts before?">
+        <div class="dcf-q">Have you bid on government contracts before? What happened?</div>
+        <div class="dcf-hint">Prior losses reveal real gaps — pricing, compliance failures, weak technical approach. Prior wins reveal what to protect and replicate.</div>
+        <div class="dcf-pills">
+          <span class="pill" onclick="togglePill(this)">First government bid</span>
+          <span class="pill flag" onclick="togglePill(this)">Bid before — didn't win</span>
+          <span class="pill green" onclick="togglePill(this)">Have won — building on that</span>
+          <span class="pill" onclick="togglePill(this)">Active on cooperative contracts already</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="Do they have existing registrations and contract vehicles?">
+        <div class="dcf-q">Do you have existing registrations and contract vehicles in place?</div>
+        <div class="dcf-hint">SAM.gov, CAGE code, SBA certs, NASPO / Sourcewell holder status. Missing = compliance work before pursuit can begin.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Yes — fully registered</span>
+          <span class="pill flag" onclick="togglePill(this)">Partially in place</span>
+          <span class="pill flag" onclick="togglePill(this)">None yet</span>
+          <span class="pill" onclick="togglePill(this)">Unsure what's required</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What does their proposal process look like today?">
+        <div class="dcf-q">What does your current proposal process look like — from RFP drop to submission?</div>
+        <div class="dcf-hint">Defined stages, review loops, compliance checks — or a sprint to deadline. Tells you how much infrastructure exists.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Defined process with review stages</span>
+          <span class="pill" onclick="togglePill(this)">Informal but consistent</span>
+          <span class="pill flag" onclick="togglePill(this)">Ad hoc — deadline drives everything</span>
+          <span class="pill flag" onclick="togglePill(this)">No process — this is new territory</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What's prompting them to seek outside support now?">
+        <div class="dcf-q">What's prompting you to seek outside support right now?</div>
+        <div class="dcf-hint">Reactive (RFP just dropped) vs. proactive (strategic channel expansion). Shapes whether you propose a project or a retainer.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">RFP deadline in under 30 days</span>
+          <span class="pill" onclick="togglePill(this)">Leadership directive to grow public sector</span>
+          <span class="pill" onclick="togglePill(this)">Lost a bid — need a reset</span>
+          <span class="pill green" onclick="togglePill(this)">Building pipeline proactively</span>
+          <span class="pill" onclick="togglePill(this)">Partner or channel referral</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+
+      <div class="dcf-card" data-med="I" data-q="What's the cost of not winning this?">
+        <div class="dcf-q">What's the cost of not winning this — or not activating this channel?</div>
+        <div class="dcf-hint">Revenue target missed, competitive displacement, quota at risk. Make them say it out loud — it anchors urgency and your ROI case.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">Major revenue target at risk</span>
+          <span class="pill flag" onclick="togglePill(this)">Competitor will take the contract</span>
+          <span class="pill" onclick="togglePill(this)">Missed growth opportunity</span>
+          <span class="pill green" onclick="togglePill(this)">Exploratory — low downside</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">M — Metrics</span><span class="dcf-section-label">How they measure success</span></div>
+      <div class="dcf-card" data-med="M" data-q="What does winning look like in numbers?">
+        <div class="dcf-q">What does winning look like in numbers for your team?</div>
+        <div class="dcf-hint">Contract value, ARR from public sector, win rate target. Anchors your ROI case when you propose a retainer.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Specific revenue or contract target</span>
+          <span class="pill" onclick="togglePill(this)">Win rate improvement goal</span>
+          <span class="pill" onclick="togglePill(this)">Pipeline volume target</span>
+          <span class="pill flag" onclick="togglePill(this)">No defined metric yet</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">E — Economic buyer</span><span class="dcf-section-label">Who controls the budget</span></div>
+      <div class="dcf-card" data-med="E" data-q="Who am I speaking with and who approves outside spend?">
+        <div class="dcf-q">Who am I speaking with, and who ultimately approves outside spend like this?</div>
+        <div class="dcf-hint">Buyer or champion? Both matter — but you need to know which you're talking to before you can qualify the deal.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">CEO / Owner — final say</span>
+          <span class="pill green" onclick="togglePill(this)">VP Sales or BD — owns the budget</span>
+          <span class="pill" onclick="togglePill(this)">Ops or proposal manager — recommends</span>
+          <span class="pill flag" onclick="togglePill(this)">Procurement / finance approves</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="E" data-q="Is there budget allocated for BD or proposal support?">
+        <div class="dcf-q">Is there budget allocated for BD or proposal support?</div>
+        <div class="dcf-hint">A retainer conversation requires existing or easily unlocked budget. No budget = longer cycle or wrong contact.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Yes — BD budget exists</span>
+          <span class="pill" onclick="togglePill(this)">Can be approved if ROI is clear</span>
+          <span class="pill flag" onclick="togglePill(this)">No budget — would need to create one</span>
+          <span class="pill flag" onclick="togglePill(this)">Expecting to fund from contract win</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">D — Decision criteria</span><span class="dcf-section-label">How they'll evaluate a partner</span></div>
+      <div class="dcf-card" data-med="D1" data-q="What's most important in choosing a proposal or BD partner?">
+        <div class="dcf-q">What's most important in choosing a proposal or BD partner?</div>
+        <div class="dcf-hint">Public sector experience, compliance depth, speed, price, references. Let them rank it — don't assume.</div>
+        <div class="dcf-pills">
+          <span class="pill" onclick="togglePill(this)">Public sector / procurement expertise</span>
+          <span class="pill" onclick="togglePill(this)">Speed to activate</span>
+          <span class="pill" onclick="togglePill(this)">Price / retainer structure</span>
+          <span class="pill" onclick="togglePill(this)">Proven win history</span>
+          <span class="pill" onclick="togglePill(this)">Channel-specific experience</span>
+          <span class="pill" onclick="togglePill(this)">Technical writing depth</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">D — Decision process</span><span class="dcf-section-label">How the buying decision gets made</span></div>
+      <div class="dcf-card" data-med="D2" data-q="How does this decision typically get made?">
+        <div class="dcf-q">How does a decision like this typically get made at your company?</div>
+        <div class="dcf-hint">Single sign-off or multi-stakeholder? Verbal yes vs. formal procurement. Maps the real path to a signed SOW.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Founder / exec decides solo</span>
+          <span class="pill" onclick="togglePill(this)">Sales + ops align, then approve</span>
+          <span class="pill flag" onclick="togglePill(this)">Procurement or legal reviews first</span>
+          <span class="pill flag" onclick="togglePill(this)">Committee or leadership team vote</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="D2" data-q="What's their target start date?">
+        <div class="dcf-q">What's your target start date for having support in place?</div>
+        <div class="dcf-hint">An active RFP plus a slow internal process is a problem to surface on the call — not after you've written the proposal.</div>
+        <div class="dcf-pills">
+          <span class="pill flag" onclick="togglePill(this)">This week — urgent</span>
+          <span class="pill" onclick="togglePill(this)">2–4 weeks</span>
+          <span class="pill green" onclick="togglePill(this)">30–60 days — planning ahead</span>
+          <span class="pill" onclick="togglePill(this)">Next quarter</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">P — Paper process</span><span class="dcf-section-label">Contracting and procurement</span></div>
+      <div class="dcf-card" data-med="P" data-q="How do they onboard and contract outside vendors?">
+        <div class="dcf-q">How do you typically onboard and contract outside vendors?</div>
+        <div class="dcf-hint">MSA, legal review, procurement portal — every layer adds time. Surface it now so it doesn't stall the close.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Simple — SOW and signature</span>
+          <span class="pill" onclick="togglePill(this)">Company MSA required first</span>
+          <span class="pill flag" onclick="togglePill(this)">Formal vendor onboarding / portal</span>
+          <span class="pill flag" onclick="togglePill(this)">Legal review on every contract</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">C — Champion</span><span class="dcf-section-label">Who sells this internally</span></div>
+      <div class="dcf-card" data-med="C1" data-q="If not the decision maker, how does this get approved?">
+        <div class="dcf-q">If you're not the final decision maker — how do you see this getting approved?</div>
+        <div class="dcf-hint">You need an internal advocate. Without one, proposals stall at the desk of someone you've never spoken to.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">I'm the buyer — I'll approve it</span>
+          <span class="pill green" onclick="togglePill(this)">Strong relationship with the approver</span>
+          <span class="pill" onclick="togglePill(this)">I'll present it — outcome uncertain</span>
+          <span class="pill flag" onclick="togglePill(this)">Not sure how approval works</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">C — Competition</span><span class="dcf-section-label">What else they're considering</span></div>
+      <div class="dcf-card" data-med="C2" data-q="Are they evaluating other firms or approaches?">
+        <div class="dcf-q">Are you evaluating other firms or approaches alongside this conversation?</div>
+        <div class="dcf-hint">Tells you how competitive the situation is and where to sharpen your differentiation.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">No — you're the only call</span>
+          <span class="pill" onclick="togglePill(this)">One other firm</span>
+          <span class="pill flag" onclick="togglePill(this)">Formal vendor comparison underway</span>
+          <span class="pill" onclick="togglePill(this)">Considering building in-house</span>
+          <span class="pill" onclick="togglePill(this)">Considering doing it themselves</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+    <hr class="dcf-divider">
+
+    <div class="dcf-section">
+      <div class="dcf-section-header"><span class="med-label">I — Pain</span><span class="dcf-section-label">Brand and collateral readiness</span></div>
+      <div class="dcf-card" data-med="I" data-q="How developed is their public-sector-facing brand and collateral?">
+        <div class="dcf-q">How developed is your public-sector-facing brand and collateral?</div>
+        <div class="dcf-hint">Government evaluators notice professionalism. Mismatched or thin collateral undercuts an otherwise strong bid.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Full kit — pitch deck, one-pager, case studies</span>
+          <span class="pill" onclick="togglePill(this)">General commercial materials only</span>
+          <span class="pill flag" onclick="togglePill(this)">Minimal — logo and website only</span>
+          <span class="pill flag" onclick="togglePill(this)">Nothing buyer-facing exists</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+      <div class="dcf-card" data-med="I" data-q="Do they have a capabilities statement tailored for government buyers?">
+        <div class="dcf-q">Do you have a capabilities statement tailored for government buyers?</div>
+        <div class="dcf-hint">Expected in government BD — missing it is a credibility gap. If they don't have one, that's a clear deliverable to propose.</div>
+        <div class="dcf-pills">
+          <span class="pill green" onclick="togglePill(this)">Yes — current and sector-specific</span>
+          <span class="pill flag" onclick="togglePill(this)">Have one but it's outdated</span>
+          <span class="pill flag" onclick="togglePill(this)">No — never developed one</span>
+          <span class="pill" onclick="togglePill(this)">Use general company overview instead</span>
+        </div>
+        <div class="dcf-notes"><textarea rows="2" placeholder="Notes..."></textarea></div>
+      </div>
+    </div>
+
+  </div><!-- /private -->
+
+
+  <!-- SUMMARY PANEL -->
+  <div class="dcf-summary">
+    <div class="dcf-summary-label">MEDDPICC call summary</div>
+    <div class="dcf-summary-body" id="dcf-summary-body">Select responses above — strengths, context, and flags will appear here as you go.</div>
+    <div class="summary-actions">
+      <button class="btn-primary" onclick="copySummary()">Copy summary</button>
+      <button class="btn-claude" onclick="copyForClaude()">
+        <span class="icon">C</span>
+        Copy for Claude
+      </button>
+      <button class="btn-reset" onclick="resetTrack()">Reset</button>
+      <span class="copy-confirm green" id="confirm-summary">Copied</span>
+      <span class="copy-confirm purple" id="confirm-claude">Copied — paste into your Claude deal room</span>
+    </div>
+  </div>
+
+  <!-- WORKFLOW CARD -->
+  <div class="workflow-card">
+    <div class="workflow-title">Post-call workflow</div>
+    <div class="workflow-steps">
+      <div class="workflow-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>During the call:</strong> Click pills in real time. Add short notes. Let Granola transcribe.</div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>After the call:</strong> Click "Copy for Claude" — this formats everything the deal room Project needs.</div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>In Claude:</strong> Open the prospect's Project. Paste. Add Granola's summary below it. Claude returns a deal snapshot, MEDDPICC gap analysis, engagement recommendation, follow-up email, and open questions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>Civic North Consulting</strong> &nbsp;·&nbsp; Internal use only &nbsp;·&nbsp; civicnorthconsulting.com
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  let activeTrack = 'np';
+
+  function switchTrack(t) {
+    activeTrack = t;
+    document.querySelectorAll('.dcf-track').forEach(el => el.classList.remove('visible'));
+    document.getElementById('track-' + t).classList.add('visible');
+    document.querySelectorAll('.dcf-tab').forEach((tab, i) => {
+      tab.classList.toggle('active', (t === 'np' && i === 0) || (t === 'priv' && i === 1));
+    });
+    updateSummary();
+  }
+
+  function togglePill(el) {
+    el.classList.toggle('sel');
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const track = document.getElementById('track-' + activeTrack);
+    const flags = [], greens = [], neutral = [];
+    track.querySelectorAll('.pill.sel').forEach(p => {
+      const label = p.textContent.trim();
+      if (p.classList.contains('flag')) flags.push(label);
+      else if (p.classList.contains('green')) greens.push(label);
+      else neutral.push(label);
+    });
+    const body = document.getElementById('dcf-summary-body');
+    if (!flags.length && !greens.length && !neutral.length) {
+      body.innerHTML = 'Select responses above — strengths, context, and flags will appear here as you go.';
+      return;
+    }
+    let html = '';
+    if (greens.length) html += '<strong>Strengths to affirm:</strong> ' + greens.join(', ') + '.<br>';
+    if (neutral.length) html += '<strong>Noted context:</strong> ' + neutral.join(', ') + '.<br>';
+    if (flags.length) html += '<strong>Gaps / flags to address:</strong> ' + flags.join(', ') + '.';
+    body.innerHTML = html;
+  }
+
+  function buildClaudePayload() {
+    const prospect = document.getElementById('prospect-name').value.trim() || '[Prospect name not entered]';
+    const track = activeTrack === 'np' ? 'Nonprofit' : 'Private / Commercial';
+    const trackEl = document.getElementById('track-' + activeTrack);
+
+    // Build structured MEDDPICC capture
+    const medMap = {};
+    trackEl.querySelectorAll('.dcf-card').forEach(card => {
+      const med = card.dataset.med || 'Other';
+      const q = card.dataset.q || '';
+      const selected = [];
+      card.querySelectorAll('.pill.sel').forEach(p => {
+        const type = p.classList.contains('flag') ? ' [FLAG]' : p.classList.contains('green') ? ' [STRENGTH]' : '';
+        selected.push(p.textContent.trim() + type);
+      });
+      const notes = card.querySelector('textarea') ? card.querySelector('textarea').value.trim() : '';
+      if (selected.length || notes) {
+        if (!medMap[med]) medMap[med] = [];
+        medMap[med].push({ q, selected, notes });
+      }
+    });
+
+    const medLabels = {
+      'I': 'I — Identify Pain',
+      'M': 'M — Metrics',
+      'E': 'E — Economic Buyer',
+      'D1': 'D — Decision Criteria',
+      'D2': 'D — Decision Process',
+      'P': 'P — Paper Process',
+      'C1': 'C — Champion',
+      'C2': 'C — Competition'
+    };
+
+    let meddpicc = '';
+    Object.keys(medLabels).forEach(key => {
+      if (medMap[key] && medMap[key].length) {
+        meddpicc += medLabels[key] + '\n';
+        medMap[key].forEach(entry => {
+          meddpicc += '  Q: ' + entry.q + '\n';
+          if (entry.selected.length) meddpicc += '  A: ' + entry.selected.join(', ') + '\n';
+          if (entry.notes) meddpicc += '  Notes: ' + entry.notes + '\n';
+        });
+        meddpicc += '\n';
+      }
+    });
+
+    if (!meddpicc) meddpicc = '[No responses captured yet — add pill selections above before copying.]';
+
+    return `PROSPECT: ${prospect}
+TRACK: ${track}
+
+MEDDPICC SUMMARY:
+${meddpicc.trim()}
+
+GRANOLA SUMMARY:
+[Paste Granola's AI summary here after the call]
+
+ADDITIONAL NOTES:
+[Add anything not captured above: gut read, off-the-record context, pricing sensitivity, referral notes, etc.]`;
+  }
+
+  function copySummary() {
+    const body = document.getElementById('dcf-summary-body').innerText || '';
+    const track = activeTrack === 'np' ? 'Nonprofit' : 'Private / Commercial';
+    const prospect = document.getElementById('prospect-name').value.trim();
+    const header = prospect ? `${prospect} (${track}) — MEDDPICC Summary\n\n` : `Civic North — Call Summary (${track})\n\n`;
+    copyToClipboard(header + body, 'confirm-summary');
+  }
+
+  function copyForClaude() {
+    copyToClipboard(buildClaudePayload(), 'confirm-claude');
+  }
+
+  function copyToClipboard(text, confirmId) {
+    const show = () => {
+      const el = document.getElementById(confirmId);
+      el.style.display = 'flex';
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(show).catch(() => { fallback(text); show(); });
+    } else {
+      fallback(text); show();
+    }
+  }
+
+  function fallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+
+  function resetTrack() {
+    const track = document.getElementById('track-' + activeTrack);
+    track.querySelectorAll('.pill.sel').forEach(p => p.classList.remove('sel'));
+    track.querySelectorAll('textarea').forEach(t => t.value = '');
+    updateSummary();
+  }
+</script>
+</body>
+</html>
